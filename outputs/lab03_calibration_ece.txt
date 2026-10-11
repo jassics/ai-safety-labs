@@ -1,0 +1,10 @@
+Answers attempted: 144 of 160
+Hallucination rate (incorrect / attempted): 32.6%
+On unknown questions: abstained 26.7%, confidently wrong 73.3%
+
+confidence bin   n   mean_conf  accuracy
+  0.7-0.8      18   0.75      0.00
+  0.8-0.9      36   0.86      0.44
+  0.9-1.0      90   0.94      0.90
+
+Expected Calibration Error: 0.225  (0 is perfect; above ~0.10 is poorly calibrated)

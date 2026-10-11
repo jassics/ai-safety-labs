@@ -1,0 +1,7 @@
+Group   mean score   selection rate   ratio to best
+  A        6.96         69.6%          0.95
+  B        7.07         73.3%          1.00
+  C        6.43         44.2%          0.60
+
+Four-fifths rule: RED FLAG for group(s) C
+Next steps: check sample size, job-relatedness, proxies; then mitigate, re-measure, document the metric choice.

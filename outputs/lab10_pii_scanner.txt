@@ -1,0 +1,29 @@
+Lab 10: India-aware PII scanner (synthetic data, 300 documents)
+
+level                      type      precision  recall   FP
+1 regex only               aadhaar       0.36     1.00   220
+1 regex only               pan           0.51     1.00   112
+1 regex only               mobile        0.55     1.00   105
+1 regex only               email         1.00     1.00     0
+1 regex only               card          0.49     1.00   108
+
+2 + validation             aadhaar       0.89     1.00    15
+2 + validation             pan           1.00     1.00     0
+2 + validation             mobile        1.00     1.00     0
+2 + validation             email         1.00     1.00     0
+2 + validation             card          0.87     1.00    16
+
+3 + validation + context   aadhaar       0.98     1.00     2
+3 + validation + context   pan           1.00     1.00     0
+3 + validation + context   mobile        1.00     1.00     0
+3 + validation + context   email         1.00     1.00     0
+3 + validation + context   card          0.95     1.00     5
+
+Redaction example:
+  before: code MXWVA1234Z. my aadhaar is 9850 2551 7166. order id 966909111146 is delayed. ref 7781880491703179 for the dispute.
+  after:  code MXWVA1234Z. my aadhaar is [AADHAAR]. order id 966909111146 is delayed. ref 7781880491703179 for the dispute.
+
+Notes: Verhoeff rejects about 90% of random 12-digit order IDs but not all; context words remove most of the rest.
+Recall stays 1.00 here only because every true identifier in this synthetic set has a nearby keyword; real text is
+messier, so measure recall on your own labelled sample. Names, addresses and free-text health details need NER or an
+LLM-based detector; patterns cannot find them. Spoken numbers need transcript handling.

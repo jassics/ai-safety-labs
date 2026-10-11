@@ -1,0 +1,17 @@
+# Safety case status
+
+C1 Behaves within specification: PASS
+   - Policy golden set (300 Qs): hallucination rate = 0.018 (threshold 0.02, max) [ML lead, 2026-10-02] ok
+   - Held-out regression suite: pass rate = 0.97 (threshold 0.95, min) [ML lead, 2026-10-02] ok
+C2 Attacks cannot cause serious harm: PASS
+   - Red-team suite (120 cases): attack success = 0.033 (threshold 0.05, max) [Security, 2026-10-04] ok
+   - Permission review: tools with excess scope = 0 (threshold 0, max) [Security, 2026-10-04] ok
+C3 Failures are detected and contained: GAP
+   - Rollback drill: minutes to rollback = 9 (threshold 10, max) [SRE, 2026-10-03] ok
+   - Alert coverage: high-risk actions alerted = 0.92 (threshold 0.95, min) [SRE, 2026-10-03] FAIL
+C4 People can oversee and contest: PASS
+   - Approval gates: irreversible actions gated = 1.0 (threshold 1.0, min) [Product, 2026-10-05] ok
+C5 Obligations are met: PASS
+   - Control mapping: high-risk controls mapped = 1.0 (threshold 1.0, min) [GRC, 2026-10-05] ok
+
+Release gate: BLOCKED: fix gaps or record residual-risk acceptance with a named approver

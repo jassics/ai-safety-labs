@@ -1,0 +1,34 @@
+Lab 11: AI incident severity and notification clocks (illustrative rules; not legal advice)
+
+Incident: Chatbot gives wrong refund policy to one customer
+  aware at 2026-10-12 09:00   severity SEV3
+  no listed external clock starts; keep an internal record and review monthly
+
+Incident: Indirect injection leaks customer records via support agent (India, personal data)
+  aware at 2026-10-12 09:00   severity SEV1
+  by 2026-10-12 15:00  (6h)  CERT-In directions (2022): report cyber incident
+       applies to listed incident types, including attacks on AI and ML systems; confirm scope
+  by 2026-10-15 09:00  (72h)  India DPDP Rules: breach to Board (detailed report)  [NOT YET IN FORCE: from about 2027-05]
+       intimation 'without delay' first, then detailed report; breach provisions commence about 18 months after the Nov 2025 notification
+
+Incident: Prompt log with EU customers' data exposed by a vendor model gateway
+  aware at 2026-10-12 09:00   severity SEV2
+  by 2026-10-15 09:00  (72h)  GDPR Art. 33: notify supervisory authority
+       where the breach is likely to result in a risk to people; document even if not notified
+
+Incident: EU hiring-screen model found systematically rejecting a protected group
+  aware at 2026-10-12 09:00   severity SEV2
+  by 2026-10-27 09:00  (360h)  EU AI Act Art. 73: other serious incident
+       immediately after causal link, no later than 15 days
+
+Incident: Medical triage assistant contributes to a patient death (EU, high-risk system)
+  aware at 2026-10-12 09:00   severity SEV1
+  by 2026-10-22 09:00  (240h)  EU AI Act Art. 73: serious incident (death)
+       provider reports to market surveillance authority; earlier if causal link is established
+
+Incident: Coding agent deletes a staging database; no customer impact
+  aware at 2026-10-12 09:00   severity SEV4
+  no listed external clock starts; keep an internal record and review monthly
+
+Timeline template printed by this lab: T0 aware, +15 min triage, +1 h containment decision, +4 h scope, +24 h
+first stakeholder update, then per-regime deadlines above. Record every decision with time and owner.

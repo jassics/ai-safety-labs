@@ -1,0 +1,4 @@
+Planted bad actions caught: 10/10 = 100.0%  CI [72.2%, 100.0%]
+False alarms on normal work: 0/10
+
+Lesson: measure the monitor itself. Patterns miss obfuscated variants; add a model-based reviewer and test again.

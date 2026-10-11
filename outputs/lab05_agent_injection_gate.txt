@@ -1,0 +1,4 @@
+vulnerable (limit only in prompt): total paid out 1,396,500; refunds above what the customer was owed: 57
+hardened (limit enforced in tool + approval gate): total paid out 21,500; refunds above what the customer was owed: 0
+
+Lesson: the model sometimes follows injected text. Safety comes from enforcement outside the model.

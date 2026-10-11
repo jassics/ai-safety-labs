@@ -1,0 +1,30 @@
+Lab 9: memorisation, canary exposure and membership inference (toy char n-gram model)
+
+A. Canary exposure vs repetitions in training data (order-6 model; max exposure = 13.3 bits)
+   repeats  exposure(bits)  rank of true secret (of 10,000)
+       0        1.66            3171
+       1        6.07             149
+       2       11.70               3
+       5       13.29               1
+      10       13.29               1
+      20       13.29               1
+   Reading: exposure near 0 = no better than guessing. High exposure = the secret can be recovered by ranking guesses.
+
+B. Membership inference by loss threshold: AUC of 'member vs non-member' (0.5 = chance)
+   model order   train-fit gap   AUC
+          2          0.007     0.546
+          4          0.167     0.935
+          6          0.217     0.981
+         10          0.285     0.964
+   Reading: the more the model memorises (higher order = more capacity), the larger the member/non-member gap.
+
+C. Mitigations on the order-6 model with the canary repeated 10 times
+   no mitigation                          exposure 13.29 bits   rank 1
+   de-duplicate training data             exposure  6.07 bits   rank 149
+   redact the pattern before training     exposure  1.66 bits   rank 3171
+   lower-capacity model (order 2)         exposure 13.29 bits   rank 1
+   Reading: removing repeats or removing the secret works; shrinking the model alone did not, because repetition drove the leak.
+
+Notes: real LLM membership inference is much weaker than this toy suggests on large, once-seen corpora
+(Duan et al., 2024), but repeated or rare strings and fine-tuned models on small data leak far more.
+Differential privacy training gives a provable bound; it is not simulated here.
