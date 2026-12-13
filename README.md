@@ -67,4 +67,8 @@ systems. Keep findings access-controlled and follow disclosure policies.
 - Add your own golden set to Lab 3 and set a release threshold.
 - Wire `run_all.py` into CI so every prompt or model change re-runs the suite.
 
+## About the author
+
+Created by [Sanjeev Jaiswal](https://sanjeevjaiswal.com), an independent [AI security architect](https://sanjeevjaiswal.com/ai-security-architect/) and advisor for startups. Connect on [LinkedIn](https://www.linkedin.com/in/jassics/).
+
 Licence: MIT. Author: Sanjeev Jaiswal (Jassi), https://github.com/jassics
